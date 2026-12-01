@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}Void-Chain{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="{{ url_for('main.index') }}"><span class="brand-mark">V</span>Void-Chain</a>
+      <nav class="nav-links">
+        <a href="{{ url_for('main.index') }}#markets">Markets</a>
+        <a href="{{ url_for('careers.careers') }}">Careers</a>
+      </nav>
+      <a class="btn btn-brand" href="{{ url_for('auth.login') }}">Login</a>
+    </div>
+  </header>
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <footer class="site-foot">
+    <div class="site-foot-inner">
+      <span>© 2026 Void-Chain Exchange · internal build</span>
+      <span>Markets · Careers · Status · Support</span>
+    </div>
+  </footer>
+</body>
+</html>

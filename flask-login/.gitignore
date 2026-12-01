@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+
+# Secrets — never commit (decoy wallet key lives here; seed it on the VM)
+.env
+
+# Generated at runtime
+void.db
+tickets.db
+uploads/
+
+# Misc
+*.bak
+cloudflared.deb

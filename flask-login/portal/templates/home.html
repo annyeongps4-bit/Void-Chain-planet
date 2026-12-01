@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Void-Chain — Crypto Exchange & Wallet{% endblock %}
+{% block content %}
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <div class="pill"><span class="dot"></span> All systems operational · markets live</div>
+      <h1>Trade the <span>void.</span></h1>
+      <p>Void-Chain is a next-gen crypto exchange and wallet. Fast settlement, deep liquidity, and markets that never close.</p>
+      <div class="hero-cta">
+        <a class="btn btn-brand" href="{{ url_for('auth.login') }}">Get started</a>
+        <a class="btn btn-ghost" href="#markets">Explore markets</a>
+      </div>
+    </div>
+    <div class="quote">
+      <h3>Top movers</h3>
+      <div class="q-row">
+        <div class="q-asset"><span class="q-ico" style="background:#f7931a">₿</span>
+          <div><div class="q-name">Bitcoin</div><div class="q-tick">BTC</div></div></div>
+        <div class="q-price"><div class="q-usd" data-price="94210.44">$94,210.44</div>
+          <div class="q-chg up" data-chg>+2.14%</div></div>
+      </div>
+      <div class="q-row">
+        <div class="q-asset"><span class="q-ico" style="background:#627eea;color:#fff">Ξ</span>
+          <div><div class="q-name">Ethereum</div><div class="q-tick">ETH</div></div></div>
+        <div class="q-price"><div class="q-usd" data-price="5182.07">$5,182.07</div>
+          <div class="q-chg up" data-chg>+3.48%</div></div>
+      </div>
+      <div class="q-row">
+        <div class="q-asset"><span class="q-ico" style="background:#00ffa3">◎</span>
+          <div><div class="q-name">Solana</div><div class="q-tick">SOL</div></div></div>
+        <div class="q-price"><div class="q-usd" data-price="241.63">$241.63</div>
+          <div class="q-chg down" data-chg>-1.07%</div></div>
+      </div>
+      <div class="q-row">
+        <div class="q-asset"><span class="q-ico" style="background:var(--brand)">V</span>
+          <div><div class="q-name">Void Token</div><div class="q-tick">VOID</div></div></div>
+        <div class="q-price"><div class="q-usd" data-price="8.92">$8.92</div>
+          <div class="q-chg up" data-chg>+11.60%</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><div class="n">$4.8B</div><div class="l">24h volume</div></div>
+    <div class="stat"><div class="n">310+</div><div class="l">Listed assets</div></div>
+    <div class="stat"><div class="n">2.1M</div><div class="l">Registered users</div></div>
+    <div class="stat"><div class="n">99.98%</div><div class="l">Uptime (90d)</div></div>
+  </div>
+
+  <section class="block" id="markets">
+    <h2>Markets</h2>
+    <p class="sub">Live prices across the most traded pairs on Void-Chain.</p>
+    <table class="mkt">
+      <thead><tr><th>Asset</th><th>Price</th><th>24h</th><th>24h Volume</th><th>Market cap</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><div class="asset"><span class="q-ico" style="background:#f7931a">₿</span> Bitcoin <span class="q-tick">BTC</span></div></td>
+          <td data-price="94210.44">$94,210.44</td><td class="up" data-chg>+2.14%</td><td>$1.9B</td><td>$1.85T</td>
+        </tr>
+        <tr>
+          <td><div class="asset"><span class="q-ico" style="background:#627eea;color:#fff">Ξ</span> Ethereum <span class="q-tick">ETH</span></div></td>
+          <td data-price="5182.07">$5,182.07</td><td class="up" data-chg>+3.48%</td><td>$980M</td><td>$623B</td>
+        </tr>
+        <tr>
+          <td><div class="asset"><span class="q-ico" style="background:#00ffa3">◎</span> Solana <span class="q-tick">SOL</span></div></td>
+          <td data-price="241.63">$241.63</td><td class="down" data-chg>-1.07%</td><td>$410M</td><td>$118B</td>
+        </tr>
+        <tr>
+          <td><div class="asset"><span class="q-ico" style="background:#26a17b;color:#fff">₮</span> Tether <span class="q-tick">USDT</span></div></td>
+          <td data-price="1.00">$1.00</td><td class="up" data-chg>+0.01%</td><td>$3.2B</td><td>$140B</td>
+        </tr>
+        <tr>
+          <td><div class="asset"><span class="q-ico" style="background:var(--brand)">V</span> Void Token <span class="q-tick">VOID</span></div></td>
+          <td data-price="8.92">$8.92</td><td class="up" data-chg>+11.60%</td><td>$74M</td><td>$620M</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="block">
+    <h2>Proof of reserves</h2>
+    <p class="sub">On-chain holdings backing customer balances, updated every epoch.</p>
+    <div class="reserves">
+      <div class="res">
+        <div class="l">Hot wallet</div><div class="v">842.19 ETH</div>
+        <div class="a">0x9f1c…a77e</div><div class="badge">● operational</div>
+      </div>
+      <div class="res">
+        <div class="l">Cold storage</div><div class="v">15,310.00 ETH</div>
+        <div class="a">0x4b20…0e31</div><div class="badge">● multi-sig secured</div>
+      </div>
+      <div class="res">
+        <div class="l">Fee reserve</div><div class="v">61.40 ETH</div>
+        <div class="a">0x77aa…9c04</div><div class="badge">● operational</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Why Void-Chain</h2>
+    <p class="sub">Built for traders who never sleep.</p>
+    <div class="feat">
+      <div class="f"><div class="ico">⚡</div><h3>Instant settlement</h3>
+        <p>Sub-second matching engine with deep order books across 310+ assets.</p></div>
+      <div class="f"><div class="ico">🛡</div><h3>Secured wallets</h3>
+        <p>Cold-storage custody, multi-sig withdrawals and real-time risk monitoring.</p></div>
+      <div class="f"><div class="ico">🌐</div><h3>Always on</h3>
+        <p>Trade 24/7 from anywhere with 99.98% uptime and global liquidity.</p></div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block head %}
+<script defer src="{{ url_for('static', filename='js/ticker.js') }}"></script>
+{% endblock %}

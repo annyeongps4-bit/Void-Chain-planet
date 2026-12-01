@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Void-Chain — Login{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="card">
+    <h1>Sign in</h1>
+    <p class="subtitle">Access your Void-Chain trading account.</p>
+
+    {% if message %}<div class="msg {{ 'ok' if ok else 'err' }}">{{ message }}</div>{% endif %}
+
+    {% if rows %}
+      <table>
+        <tr><th>id</th><th>user</th><th>pass_hash</th></tr>
+        {% for r in rows %}
+          <tr><td>{{ r[0] }}</td><td>{{ r[1] }}</td><td><code>{{ r[2] }}</code></td></tr>
+        {% endfor %}
+      </table>
+    {% endif %}
+
+    <form method="post" style="margin-top:18px;">
+      <label for="user">Username</label>
+      <input id="user" name="user" type="text" placeholder="username" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" placeholder="password" required>
+      <button type="submit">Sign in</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

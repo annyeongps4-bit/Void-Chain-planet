@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Void-Chain — Careers{% endblock %}
+{% block content %}
+<div class="wrap">
+  <section class="c-hero">
+    <div class="pill">🚀 We're growing fast · 12 open roles</div>
+    <h1>Build the future of finance at Void-Chain</h1>
+    <p>Join a remote-first crew powering a next-gen exchange. We move fast, ship daily, and trust our people with real ownership.</p>
+  </section>
+
+  <div class="perks">
+    <div class="perk"><div class="ico">🌍</div><h3>Remote-first</h3><p>Work from anywhere across 20+ countries.</p></div>
+    <div class="perk"><div class="ico">💸</div><h3>Token equity</h3><p>Every crew member earns VOID allocations.</p></div>
+    <div class="perk"><div class="ico">📈</div><h3>Fast growth</h3><p>Real ownership and a flat, shipping culture.</p></div>
+    <div class="perk"><div class="ico">🩺</div><h3>Full benefits</h3><p>Health, learning budget and 30 days off.</p></div>
+  </div>
+
+  <section class="block">
+    <h2>Open roles</h2>
+    <p class="sub">Don't see a perfect fit? Apply below and we'll match you to a team.</p>
+    <div class="roles">
+      <div class="role">
+        <div class="main"><h3>Senior Backend Engineer (Python)</h3>
+          <div class="meta"><span class="tag">Engineering</span><span class="tag">Remote</span><span class="tag">Full-time</span></div></div>
+        <a class="btn btn-ghost" href="#apply">Apply</a>
+      </div>
+      <div class="role">
+        <div class="main"><h3>Wallet Infrastructure Engineer</h3>
+          <div class="meta"><span class="tag">Engineering</span><span class="tag">Remote</span><span class="tag">Full-time</span></div></div>
+        <a class="btn btn-ghost" href="#apply">Apply</a>
+      </div>
+      <div class="role">
+        <div class="main"><h3>Security Analyst, Blue Team</h3>
+          <div class="meta"><span class="tag">Security</span><span class="tag">Hybrid</span><span class="tag">Full-time</span></div></div>
+        <a class="btn btn-ghost" href="#apply">Apply</a>
+      </div>
+      <div class="role">
+        <div class="main"><h3>Customer Support Specialist</h3>
+          <div class="meta"><span class="tag">Support</span><span class="tag">Remote</span><span class="tag">Shift work</span></div></div>
+        <a class="btn btn-ghost" href="#apply">Apply</a>
+      </div>
+      <div class="role">
+        <div class="main"><h3>Product Designer</h3>
+          <div class="meta"><span class="tag">Design</span><span class="tag">Remote</span><span class="tag">Contract</span></div></div>
+        <a class="btn btn-ghost" href="#apply">Apply</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="apply">
+    <div class="apply">
+      <div>
+        <h2>Apply now</h2>
+        <p>Send us your CV and our talent team will reach out within a few days. PDF preferred — we review every application personally.</p>
+      </div>
+      <div>
+        {% if message %}<div class="msg {{ 'ok' if ok else 'err' }}">{{ message }}</div>{% endif %}
+        <form method="post" enctype="multipart/form-data">
+          <label for="cv">Upload your CV</label>
+          <input id="cv" name="cv" type="file" required>
+          <button type="submit">Submit application</button>
+          <p class="hint">Applications are reviewed in <code>/careers/uploads/</code>.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}
