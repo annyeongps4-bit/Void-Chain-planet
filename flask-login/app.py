@@ -5,8 +5,8 @@ from pathlib import Path
 from flask import Flask, abort, render_template_string, request
 
 app = Flask(__name__)
+app.config["ENABLE_TICKETS_PAGE"] = True
 DB_PATH = Path(__file__).resolve().with_name("tickets.db")
-
 
 PAGE = """
 <!doctype html>
