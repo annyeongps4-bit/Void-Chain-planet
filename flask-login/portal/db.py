@@ -11,6 +11,8 @@ import sqlite3
 from .config import DB_PATH
 
 
+# KWETSBAAR (OWASP A02): ongesalte MD5 is in seconden te kraken met een
+# wordlist als rockyou. In het echt gebruik je bcrypt of argon2.
 def md5(text: str) -> str:
     """Zwakke, ongesalte hashing. Bewust onveilig."""
     return hashlib.md5(text.encode()).hexdigest()
