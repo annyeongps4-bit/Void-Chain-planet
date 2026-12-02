@@ -188,3 +188,68 @@ table.mkt td{font-variant-numeric:tabular-nums;}
 @media(max-width:620px){
   .nav-links{display:none;}
 }
+
+/* ============================================================
+   Accounts: nav chips, dashboard, reviews
+   ============================================================ */
+.nav-signin{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600;padding:8px 6px;}
+.nav-signin:hover{color:var(--text);}
+.nav-chip{display:inline-grid;place-items:center;height:36px;padding:0 14px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface);color:var(--text);text-decoration:none;
+  font-size:13px;font-weight:700;}
+.nav-chip:hover{border-color:rgba(255,255,255,.22);}
+
+/* ---------- dashboard ---------- */
+.dash{padding:32px 20px 8px;}
+.flag-banner{display:flex;gap:14px;align-items:center;background:rgba(247,166,0,.12);
+  border:1px solid rgba(247,166,0,.4);border-radius:14px;padding:16px 18px;margin-bottom:22px;font-size:14px;}
+.flag-banner .flag-ico{font-size:22px;}
+.flag-banner .flag{background:rgba(0,0,0,.35);color:var(--brand);padding:2px 8px;border-radius:6px;font-weight:700;}
+.dash-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px;}
+.dash-hello{font-size:26px;font-weight:800;letter-spacing:-.02em;}
+.dash-role{color:var(--muted);font-size:14px;margin-top:2px;text-transform:capitalize;}
+.dash-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px;margin-bottom:16px;}
+.dash-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;}
+.dash-card .l{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px;}
+.dash-balance .v{font-size:34px;font-weight:800;letter-spacing:-.02em;}
+.dash-balance .v span{font-size:16px;color:var(--muted);font-weight:700;}
+.dash-addr{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);}
+.dash-addr code{display:block;margin-top:4px;color:var(--text);word-break:break-all;font-size:12px;}
+table.kv{width:100%;border-collapse:collapse;font-size:14px;}
+table.kv th{text-align:left;color:var(--muted);font-weight:600;padding:7px 0;width:38%;vertical-align:top;}
+table.kv td{padding:7px 0;word-break:break-word;}
+.xfer input{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);
+  color:var(--text);padding:0 14px;font:inherit;font-size:14px;margin-bottom:12px;outline:none;}
+.xfer input:focus{border-color:var(--brand);}
+.xfer-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.xfer-btns .btn{height:42px;}
+.xfer-note{margin:12px 0 0;font-size:12px;color:var(--muted);}
+table.tx{width:100%;border-collapse:collapse;font-size:14px;}
+table.tx th{text-align:left;color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;
+  letter-spacing:.05em;padding:10px 12px;border-bottom:1px solid var(--line);}
+table.tx td{padding:12px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;}
+table.tx tr:last-child td{border-bottom:0;}
+.pill-ok{font-size:12px;font-weight:700;color:var(--up);background:rgba(22,199,132,.12);
+  padding:3px 10px;border-radius:999px;}
+.muted{color:var(--muted);font-size:14px;}
+
+/* ---------- reviews ---------- */
+.rev-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+.rev{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:18px;text-decoration:none;color:var(--text);}
+.rev:hover{border-color:rgba(255,255,255,.2);}
+.rev-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.rev-author{font-weight:700;font-size:14px;}
+.rev-stars{color:var(--brand);font-size:13px;letter-spacing:1px;}
+.rev-title{font-weight:700;margin-bottom:4px;}
+.rev-body{color:var(--muted);font-size:14px;line-height:1.5;margin:0;}
+.rev-detail{max-width:680px;}
+.rev-detail h2{margin:6px 0 10px;}
+.rev-detail .kv{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;}
+.back{display:inline-block;margin-bottom:14px;color:var(--muted);text-decoration:none;font-size:14px;}
+.back:hover{color:var(--text);}
+
+@media(max-width:860px){
+  .dash-grid{grid-template-columns:1fr;}
+  .rev-list{grid-template-columns:1fr;}
+}
