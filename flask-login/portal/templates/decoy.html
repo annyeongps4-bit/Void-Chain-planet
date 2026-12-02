@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Index of /admin-backup/{% endblock %}
+{% block content %}
+<div class="wrap">
+  <h1>Index of /admin-backup/</h1>
+  <ul>
+    {% for bestand in bestanden %}
+      <li>{{ bestand }}</li>
+    {% endfor %}
+  </ul>
+  <!-- flag{bijna_maar_nee_blijf_zoeken} -->
+</div>
+{% endblock %}
