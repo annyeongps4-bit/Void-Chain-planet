@@ -8,5 +8,6 @@ from portal import create_app
 app = create_app()
 
 if __name__ == "__main__":
-    # debug=True is bewust aan: lekt stacktraces / queries bij fouten.
+    # KWETSBAAR (OWASP A05): debug=True is bewust aan: lekt stacktraces /
+    # queries bij fouten.
     app.run(host="0.0.0.0", port=80, debug=True)
