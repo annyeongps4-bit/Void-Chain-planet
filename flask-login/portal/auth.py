@@ -29,7 +29,8 @@ def login():
             rows = db.execute(query).fetchall()
             db.close()
         except sqlite3.Error as exc:
-            # Verbose DB-fouten lekken de query (handig voor de speler).
+            # KWETSBAAR (OWASP A05): verbose DB-fouten lekken de query
+            # (handig voor de speler).
             return render_template(
                 "login.html", message="SQL error: %s" % exc, ok=False, rows=None
             )
