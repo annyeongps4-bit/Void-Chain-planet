@@ -3,10 +3,13 @@
 INTENTIONALLY VULNERABLE web app voor de TryHackMe-room "Void-Chain".
 Alleen draaien op de geisoleerde oefen-VM. NIET op een echt netwerk.
 
-Kwetsbaarheden:
-  1. Unrestricted file upload + SSTI op /careers -> RCE   (OWASP A01/A03)
-  2. SQL-injectie op de login /                           (OWASP A03)
+Kwetsbaarheden (OWASP Top 10, editie 2021):
+  1. Unrestricted file upload + SSTI op /careers -> RCE   (OWASP A04/A01 + A03)
+  2. SQL-injectie op de login /login                      (OWASP A03)
   3. Ongesalte MD5-hashes in de users-tabel               (OWASP A02)
+  4. debug=True + verbose SQL-fouten                      (OWASP A05)
+
+Dwaalsporen (doodlopend, geen echte lekken): zie main.py en de README.
 """
 
 from flask import Flask
