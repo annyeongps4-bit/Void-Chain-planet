@@ -1,0 +1,4 @@
+# Void-Chain CTF -- INTENTIONAL misconfiguration (OWASP privilege escalation).
+# 'dev' mag less als root draaien zonder wachtwoord. Via de pager (!/bin/bash)
+# wordt dit een root-shell -> vlag 3. NIET op een echt systeem gebruiken.
+dev ALL=(root) NOPASSWD: /usr/bin/less
