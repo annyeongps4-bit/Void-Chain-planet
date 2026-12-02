@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Void-Chain — Create account{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="card">
+    <h1>Create your account</h1>
+    <p class="subtitle">Open a Void-Chain wallet in seconds. Trading starts the moment you register.</p>
+
+    {% if message %}<div class="msg err">{{ message }}</div>{% endif %}
+
+    <form method="post">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" placeholder="satoshi" required>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="text" placeholder="you@example.com" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" placeholder="choose a password" required>
+      <button type="submit">Create account</button>
+    </form>
+
+    <p class="subtitle" style="margin:18px 0 0;">
+      Already have an account?
+      <a href="{{ url_for('accounts.account_login') }}">Sign in</a>.
+    </p>
+  </div>
+</div>
+{% endblock %}

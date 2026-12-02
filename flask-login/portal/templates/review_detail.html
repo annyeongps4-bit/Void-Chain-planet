@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Void-Chain — Review{% endblock %}
+{% block content %}
+<div class="wrap">
+  <section class="block">
+    <a class="back" href="{{ url_for('reviews.reviews_list') }}">← All reviews</a>
+    <div class="dash-card rev-detail">
+      <div class="rev-top">
+        <span class="rev-author">{{ review.author }}</span>
+        <span class="rev-stars">{{ '★' * review.rating }}{{ '☆' * (5 - review.rating) }}</span>
+      </div>
+      <h2>{{ review.title }}</h2>
+      <p class="rev-body">{{ review.body }}</p>
+      <table class="kv">
+        <tr><th>Reviewer</th><td>{{ review.author }}</td></tr>
+        <tr><th>Verified email</th><td>{{ review.email }}</td></tr>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}

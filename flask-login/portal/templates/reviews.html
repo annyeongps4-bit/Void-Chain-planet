@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Void-Chain — Reviews{% endblock %}
+{% block content %}
+<div class="wrap">
+  <section class="block">
+    <h2>Customer reviews</h2>
+    <p class="sub">What traders say about Void-Chain. Click a review to read the full entry.</p>
+
+    <div class="rev-list">
+      {% for r in reviews %}
+        <a class="rev" href="{{ url_for('reviews.review_detail', review_id=r.id) }}">
+          <div class="rev-top">
+            <span class="rev-author">{{ r.author }}</span>
+            <span class="rev-stars">{{ '★' * r.rating }}{{ '☆' * (5 - r.rating) }}</span>
+          </div>
+          <div class="rev-title">{{ r.title }}</div>
+          <div class="rev-body">{{ r.body[:48] }}{% if r.body|length > 48 %}…{% endif %}</div>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

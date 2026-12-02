@@ -13,9 +13,16 @@
       <a class="brand" href="{{ url_for('main.index') }}"><span class="brand-mark">V</span>Void-Chain</a>
       <nav class="nav-links">
         <a href="{{ url_for('main.index') }}#markets">Markets</a>
+        <a href="{{ url_for('reviews.reviews_list') }}">Reviews</a>
         <a href="{{ url_for('careers.careers') }}">Careers</a>
       </nav>
-      <a class="btn btn-brand" href="{{ url_for('auth.login') }}">Login</a>
+      {% if me %}
+        <a class="nav-chip" href="{{ url_for('accounts.dashboard') }}">{{ me.username }}</a>
+        <a class="btn btn-ghost" href="{{ url_for('accounts.logout') }}">Log out</a>
+      {% else %}
+        <a class="nav-signin" href="{{ url_for('accounts.account_login') }}">Sign in</a>
+        <a class="btn btn-brand" href="{{ url_for('accounts.register') }}">Register</a>
+      {% endif %}
     </div>
   </header>
 
@@ -24,8 +31,9 @@
   <footer class="site-foot">
     <div class="site-foot-inner">
       <span>© 2026 Void-Chain Exchange · internal build</span>
-      <span>Markets · Careers · Status · Support</span>
+      <span>Markets · Reviews · Careers · Status</span>
     </div>
   </footer>
+  <!-- legacy staff portal still live at /login — TODO: migrate to SSO before go-live -->
 </body>
 </html>

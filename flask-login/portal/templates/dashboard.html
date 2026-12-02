@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Void-Chain — Wallet{% endblock %}
+{% block content %}
+<div class="wrap dash">
+
+  {% if acc.secret_flag %}
+    <div class="flag-banner">
+      <span class="flag-ico">🏴</span>
+      <div>
+        <strong>Privileged account accessed.</strong>
+        You are viewing <code>{{ acc.username }}</code> ({{ acc.role }}). Flag:
+        <code class="flag">{{ acc.secret_flag }}</code>
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="dash-head">
+    <div>
+      <div class="dash-hello">Welcome back, {{ acc.username }}</div>
+      <div class="dash-role">{{ acc.role }} account</div>
+    </div>
+    <a class="btn btn-ghost" href="{{ url_for('accounts.logout') }}">Log out</a>
+  </div>
+
+  <div class="dash-grid">
+    <div class="dash-card dash-balance">
+      <div class="l">Total balance</div>
+      <div class="v">{{ '%.4f'|format(acc.balance) }} <span>ETH</span></div>
+      <div class="dash-addr">
+        <span>Wallet address</span>
+        <code>{{ acc.wallet_addr }}</code>
+      </div>
+    </div>
+
+    <div class="dash-card">
+      <div class="l">Account</div>
+      <table class="kv">
+        <tr><th>Username</th><td>{{ acc.username }}</td></tr>
+        <tr><th>Email</th><td>{{ acc.email }}</td></tr>
+        <tr><th>Role</th><td>{{ acc.role }}</td></tr>
+        <tr><th>Account ID</th><td>#{{ '%04d'|format(acc.id) }}</td></tr>
+      </table>
+    </div>
+
+    <div class="dash-card">
+      <div class="l">Deposit / withdraw</div>
+      <form class="xfer" method="post" action="{{ url_for('accounts.transfer') }}">
+        <input name="amount" type="text" inputmode="decimal" placeholder="0.00 ETH" required>
+        <div class="xfer-btns">
+          <button name="kind" value="deposit" class="btn btn-brand" type="submit">Deposit</button>
+          <button name="kind" value="withdraw" class="btn btn-ghost" type="submit">Withdraw</button>
+        </div>
+        <p class="xfer-note">Simulated funds only — no real assets move.</p>
+      </form>
+    </div>
+  </div>
+
+  <div class="dash-card">
+    <div class="l">Transaction history</div>
+    {% if txs %}
+      <table class="tx">
+        <thead><tr><th>Date</th><th>Type</th><th>Asset</th><th>Amount</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for t in txs %}
+            <tr>
+              <td>{{ t.ts }}</td>
+              <td class="{{ 'up' if t.kind == 'deposit' else 'down' }}">
+                {{ '▲ Deposit' if t.kind == 'deposit' else '▼ Withdraw' }}
+              </td>
+              <td>{{ t.asset }}</td>
+              <td>{{ '%+.4f'|format(t.amount if t.kind == 'deposit' else -t.amount) }}</td>
+              <td><span class="pill-ok">{{ t.status }}</span></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No transactions yet.</p>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}
