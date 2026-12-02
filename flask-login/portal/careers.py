@@ -1,4 +1,4 @@
-"""Careers-blueprint: unrestricted upload (A01/A03) + SSTI -> RCE (A03)."""
+"""Careers-blueprint: unrestricted upload (A04/A01) + SSTI -> RCE (A03)."""
 
 from flask import (
     Blueprint,
@@ -21,8 +21,9 @@ def careers():
     if request.method == "POST":
         cv = request.files.get("cv")
         if cv and cv.filename:
-            # KWETSBAAR (OWASP A01/A03): geen extensie- of type-check,
-            # bestandsnaam niet opgeschoond -> unrestricted file upload.
+            # KWETSBAAR (OWASP A04 + A01): geen extensie- of type-check
+            # -> unrestricted file upload (CWE-434, valt onder A04).
+            # Bestandsnaam niet opgeschoond -> path traversal (CWE-22, A01).
             dest = UPLOAD_DIR / cv.filename
             dest.parent.mkdir(parents=True, exist_ok=True)
             cv.save(str(dest))
