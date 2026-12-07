@@ -26,6 +26,8 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;}
   letter-spacing:-.01em;text-decoration:none;color:var(--text);}
 .brand-mark{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;
   background:var(--brand);color:#0e1420;font-weight:900;}
+.brand-logo{width:36px;height:36px;border-radius:50%;object-fit:cover;
+  box-shadow:0 2px 8px rgba(0,0,0,.35);}
 .nav-links{display:flex;gap:4px;margin-left:8px;flex:1;}
 .nav-links a{padding:8px 12px;border-radius:9px;text-decoration:none;color:var(--muted);
   font-size:14px;font-weight:600;}
